@@ -23,9 +23,34 @@
 
 #define ArrayCount(Array) (sizeof(Array) / sizeof((Array)[0]))
 
+inline uint32
+SafeTruncateUInt64(uint64 Value)
+{
+    // TODO: add defines for maximum value
+    Assert(Value <= 0xFFFFFFFF);
+    uint32 Result = (uint32)Value;
+    return(Result);
+}
+
 /*
   services that the platform layer provides to the game
 */
+#if HANDMADE_INTERNAL
+/* IMPORTANT
+
+   These are NOT for doing anything in the shipping game -
+   they are blocking and the write doesn't protect against lost data!
+ */
+typedef struct debug_read_file_result
+{
+    uint32 ContentsSize;
+    void *Contents;
+} debug_read_file_result;
+
+internal debug_read_file_result DebugPlatformReadEntireFile(char *Filename);
+internal void DebugPlatformFreeFileMemory(void *Memory);
+internal bool32 DebugPlatformWriteEntireFile(char *Filename, uint32 MemorySize, void *Memory);
+#endif
 
 /*
   services that the game provides to the platform layer

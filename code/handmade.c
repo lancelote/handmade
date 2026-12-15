@@ -78,6 +78,16 @@ GameUpdateAndRender(
     game_state *GameState = (game_state *)Memory->PermanentStorage;
     if(!Memory->IsInitialized)
     {
+        char *Filename = __FILE__;
+        debug_read_file_result File = DebugPlatformReadEntireFile(Filename);
+        if(File.Contents)
+        {
+            DebugPlatformWriteEntireFile(
+                "test.out",
+                File.ContentsSize,
+                File.Contents);
+            DebugPlatformFreeFileMemory(File.Contents);
+        }
         GameState->ToneHz = 256;
 
         // TODO: might be better to do that in the platform layer
