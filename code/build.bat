@@ -5,6 +5,7 @@ set BUILD_DIR=%SOURCE_DIR%..\build
 
 set CF=/WX                        &:: warnings are errors
 set CF=%CF% /W4                   &::warning level
+set CF=%CF% -wd4201               &::nameless structs are OK
 set CF=%CF% /DHANDMADE_INTERNAL=1
 set CF=%CF% /DHANDMADE_SLOW=1
 set CF=%CF% /nologo
