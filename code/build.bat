@@ -12,6 +12,7 @@ set CF=%CF% /Oi                   &:: compiler intrinsics
 set CF=%CF% /GR-                  &:: disable runtime type information
 set CF=%CF% /EHa-                 &:: disable exception handling
 set CF=%CF% /MT                   &:: use the static library
+set CF=%CF% /Gm-                  &:: disable incremental re-building
 set CF=%CF% /DHANDMADE_INTERNAL=1
 set CF=%CF% /DHANDMADE_SLOW=1
 set CF=%CF% /nologo
