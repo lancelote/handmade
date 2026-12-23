@@ -56,8 +56,8 @@ RenderWeirdGradient(
             memory:   BB GG RR xx
             register: xx RR GG BB
             */
-            uint8 Blue = (X + BlueOffset);
-            uint8 Green = (Y + GreenOffset);
+            uint8 Blue = (uint8)(X + BlueOffset);
+            uint8 Green = (uint8)(Y + GreenOffset);
             *Pixel++ = (Green << 8) | Blue; // will be incremented by 4 bytes
         }
 
