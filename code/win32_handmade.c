@@ -402,68 +402,7 @@ Win32MainWindowCallback(
         case WM_KEYDOWN:
         case WM_KEYUP:
         {
-            uint32 VKCode = (uint32)WParam;
-            bool32 WasDown = ((LParam & (1 << 30)) != 0);
-            bool32 IsDown = ((LParam & (1 << 31)) == 0);
-
-            if(WasDown != IsDown)  // eat key-repeat (press and hold)
-            {
-                if(VKCode == 'W')
-                {
-                }
-                else if(VKCode == 'A')
-                {
-                }
-                else if(VKCode == 'S')
-                {
-                }
-                else if(VKCode == 'D')
-                {
-                }
-                else if(VKCode == 'Q')
-                {
-                }
-                else if(VKCode == 'E')
-                {
-                }
-                else if(VKCode == VK_UP)
-                {
-                }
-                else if(VKCode == VK_LEFT)
-                {
-                }
-                else if(VKCode == VK_DOWN)
-                {
-                }
-                else if(VKCode == VK_RIGHT)
-                {
-                }
-                else if(VKCode == VK_ESCAPE)
-                {
-                    OutputDebugStringA("ESCAPE: ");
-                    if(IsDown)
-                    {
-                        OutputDebugStringA("IsDown");
-                    }
-                    if(WasDown)
-                    {
-                        OutputDebugStringA("WasDown");
-                    }
-                    OutputDebugStringA("\n");
-                }
-                else if(VKCode == VK_SPACE)
-                {
-                }
-                else
-                {
-                }
-            }
-
-            bool32 AltKeyWasDown = ((LParam & (1 << 29)) != 0);
-            if((VKCode == VK_F4) && AltKeyWasDown)
-            {
-                GlobalRunning = false;
-            }
+            Assert(!"keyboard input came in through a non-dispatch message!");
         } break;
 
         case WM_CLOSE:
@@ -605,6 +544,13 @@ Win32FillSoundBuffer(
 }
 
 internal void
+Win32ProcessKeyboardMessage(game_button_state *NewState, bool32 IsDown)
+{
+    NewState->EndedDown = IsDown;
+    ++NewState->HalfTransitionCount;
+}
+
+internal void
 Win32ProcessXInputDigitalButton(
     DWORD XInputButtonState,
     game_button_state *OldState,
@@ -724,6 +670,12 @@ WinMain(
                 while(GlobalRunning) {
                     MSG Message;
 
+                    game_controller_input *KeyboardController = &NewInput->Controllers[0];
+                    // TODO: add zeroing macro
+                    // TODO: we cannot zero everything - the up/down state will be wrong
+                    game_controller_input ZeroController = {};
+                    *KeyboardController = ZeroController;
+
                     while(PeekMessage(
                         &Message,
                         0,        // any window which belongs to us
@@ -737,8 +689,92 @@ WinMain(
                             GlobalRunning = false;
                         }
 
-                        TranslateMessage(&Message);
-                        DispatchMessageA(&Message);
+                        switch(Message.message)
+                        {
+                            case WM_SYSKEYDOWN:
+                            case WM_SYSKEYUP:
+                            case WM_KEYDOWN:
+                            case WM_KEYUP:
+                            {
+                                uint32 VKCode = (uint32)Message.wParam;
+                                bool32 WasDown = ((Message.lParam & (1 << 30)) != 0);
+                                bool32 IsDown = ((Message.lParam & (1 << 31)) == 0);
+
+                                if(WasDown != IsDown)  // eat key-repeat (press and hold)
+                                {
+                                    if(VKCode == 'W')
+                                    {
+                                    }
+                                    else if(VKCode == 'A')
+                                    {
+                                    }
+                                    else if(VKCode == 'S')
+                                    {
+                                    }
+                                    else if(VKCode == 'D')
+                                    {
+                                    }
+                                    else if(VKCode == 'Q')
+                                    {
+                                        Win32ProcessKeyboardMessage(
+                                            &KeyboardController->LeftShoulder,
+                                            IsDown);
+                                    }
+                                    else if(VKCode == 'E')
+                                    {
+                                        Win32ProcessKeyboardMessage(
+                                            &KeyboardController->RightShoulder,
+                                            IsDown);
+                                    }
+                                    else if(VKCode == VK_UP)
+                                    {
+                                        Win32ProcessKeyboardMessage(
+                                            &KeyboardController->Up,
+                                            IsDown);
+                                    }
+                                    else if(VKCode == VK_LEFT)
+                                    {
+                                        Win32ProcessKeyboardMessage(
+                                            &KeyboardController->Left,
+                                            IsDown);
+                                    }
+                                    else if(VKCode == VK_DOWN)
+                                    {
+                                        Win32ProcessKeyboardMessage(
+                                            &KeyboardController->Down,
+                                            IsDown);
+                                    }
+                                    else if(VKCode == VK_RIGHT)
+                                    {
+                                        Win32ProcessKeyboardMessage(
+                                            &KeyboardController->Right,
+                                            IsDown);
+                                    }
+                                    else if(VKCode == VK_ESCAPE)
+                                    {
+                                        GlobalRunning = false;
+                                    }
+                                    else if(VKCode == VK_SPACE)
+                                    {
+                                    }
+                                    else
+                                    {
+                                    }
+                                }
+
+                                bool32 AltKeyWasDown = ((Message.lParam & (1 << 29)) != 0);
+                                if((VKCode == VK_F4) && AltKeyWasDown)
+                                {
+                                    GlobalRunning = false;
+                                }
+                            } break;
+
+                            default:
+                            {
+                                TranslateMessage(&Message);
+                                DispatchMessageA(&Message);
+                            } break;
+                        }
                     }
 
                     // TODO: should we poll this more frequently?
