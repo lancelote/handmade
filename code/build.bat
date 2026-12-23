@@ -13,6 +13,7 @@ set CF=%CF% /GR-                  &:: disable runtime type information
 set CF=%CF% /EHa-                 &:: disable exception handling
 set CF=%CF% /MT                   &:: use the static library
 set CF=%CF% /Gm-                  &:: disable incremental re-building
+set CF=%CF% /Fmwin32_handmade.map &:: create a map file of stuff bundled in the executable
 set CF=%CF% /DHANDMADE_INTERNAL=1
 set CF=%CF% /DHANDMADE_SLOW=1
 set CF=%CF% /nologo
