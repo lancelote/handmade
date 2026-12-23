@@ -3,7 +3,15 @@
 set SOURCE_DIR=%~dp0
 set BUILD_DIR=%SOURCE_DIR%..\build
 
+set CF=/WX                        &:: warnings are errors
+set CF=%CF% /W4                   &::warning level
+set CF=%CF% /DHANDMADE_INTERNAL=1
+set CF=%CF% /DHANDMADE_SLOW=1
+set CF=%CF% /nologo
+set CF=%CF% /FC                   &:: print full path in diagnostic
+set CF=%CF% /Zi                   &:: debug info
+
 if not exist %BUILD_DIR% mkdir %BUILD_DIR%
 pushd %BUILD_DIR%
-cl -DHANDMADE_INTERNAL=1 -DHANDMADE_SLOW=1 /nologo /FC /Zi %SOURCE_DIR%win32_handmade.c user32.lib Gdi32.lib
+cl %CF% %SOURCE_DIR%win32_handmade.c user32.lib Gdi32.lib
 popd
