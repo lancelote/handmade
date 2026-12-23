@@ -12,7 +12,7 @@ set CF=%CF% /DHANDMADE_INTERNAL=1
 set CF=%CF% /DHANDMADE_SLOW=1
 set CF=%CF% /nologo
 set CF=%CF% /FC                   &:: print full path in diagnostic
-set CF=%CF% /Zi                   &:: debug info
+set CF=%CF% /Z7                   &:: debug info
 
 if not exist %BUILD_DIR% mkdir %BUILD_DIR%
 pushd %BUILD_DIR%
