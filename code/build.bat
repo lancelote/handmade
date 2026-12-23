@@ -17,7 +17,9 @@ set CF=%CF% /nologo
 set CF=%CF% /FC                   &:: print full path in diagnostic
 set CF=%CF% /Z7                   &:: debug info
 
+set LF=/subsystem:windows,5.2
+
 if not exist %BUILD_DIR% mkdir %BUILD_DIR%
 pushd %BUILD_DIR%
-cl %CF% %SOURCE_DIR%win32_handmade.c user32.lib Gdi32.lib
+cl %CF% %SOURCE_DIR%win32_handmade.c /link %LF% user32.lib Gdi32.lib
 popd
