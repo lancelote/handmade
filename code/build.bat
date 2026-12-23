@@ -10,7 +10,6 @@ set CF=%CF% -wd4100               &:: unused parameters are OK
 set CF=%CF% -wd4189               &:: unused varialbes are OK
 set CF=%CF% /Oi                   &:: compiler intrinsics
 set CF=%CF% /GR-                  &:: disable runtime type information
-set CF=%CF% /EHsc                 &:: disable exception handling
 set CF=%CF% /EHa-                 &:: disable exception handling
 set CF=%CF% /DHANDMADE_INTERNAL=1
 set CF=%CF% /DHANDMADE_SLOW=1
