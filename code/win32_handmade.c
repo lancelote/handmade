@@ -704,7 +704,7 @@ WinMain(
 
             GameMemory.PermanentStorage = VirtualAlloc(
                 BaseAddress,
-                TotalSize,
+                (size_t)TotalSize,
                 MEM_RESERVE|MEM_COMMIT,
                 PAGE_READWRITE);
 
