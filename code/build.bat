@@ -20,7 +20,8 @@ set CF=%CF% /nologo
 set CF=%CF% /FC                   &:: print full path in diagnostic
 set CF=%CF% /Z7                   &:: debug info
 
-set LF=/subsystem:windows,5.2
+set LF=/subsystem:windows,5.2     &:: compatibility with Windows XP
+set LF=%LF% /opt:ref              &:: don't put needless stuff in the executable
 
 if not exist %BUILD_DIR% mkdir %BUILD_DIR%
 pushd %BUILD_DIR%
