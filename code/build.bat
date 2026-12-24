@@ -8,6 +8,7 @@ set CF=%CF% /W4                   &:: warning level
 set CF=%CF% -wd4201               &:: nameless structs are OK
 set CF=%CF% -wd4100               &:: unused parameters are OK
 set CF=%CF% -wd4189               &:: unused varialbes are OK
+set CF=%CF% /Od                   &:: turn off code optimizing
 set CF=%CF% /Oi                   &:: compiler intrinsics
 set CF=%CF% /GR-                  &:: disable runtime type information
 set CF=%CF% /EHa-                 &:: disable exception handling
